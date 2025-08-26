@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>The Gourmet Spot</title>
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background-color: #ffff;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: static;
+            z-index: 999;
+            top: 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 30px;
+        }
+
+        nav ul li:hover {
+            color: aquamarine;
+        }
+
+        nav .cart button {
+            padding: 8px 16px;
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .hero {
+            background:
+                url("https://images.pexels.com/photos/2175211/pexels-photo-2175211.jpeg");
+            background-size: cover;
+            padding: 120px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 2rem;
+            font-weight: 200;
+            margin-bottom: 20px;
+        }
+
+        .hero form {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .hero form input {
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        form button {
+            padding: 8px 16px;
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 60px;
+            text-align: center;
+        }
+
+        h3,
+        h2 {
+            text-align: center;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .menu-items {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .menu-items .item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            width: 250px;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu-items .item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-items .item img {
+            width: 100%;
+        }
+
+        .menu-items .item p {
+            font-weight: 400px;
+            margin-top: 10px;
+        }
+
+        .menu-items .item button {
+            padding: 8px 16px;
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .free-section {
+            background-color: #d6cece;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .food-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .free-section .food-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+             width: 100%;       /* full width inside parent */
+            max-width: 250px;  /* but don’t grow too big */
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .free-section .food-card :hov {
+            transform: translateY(-10px);
+        }
+
+        .free-section .food-card img {
+            width: 100%;
+            height: 200px;
+            border-top-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .free-section .food-card p {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .free-section .food-card button {
+            padding: 8px 16px;
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .contact {
+            background-color: aliceblue;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .contact form input,
+        .contact textarea {
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            width: 100%;
+            max-width: 250px;
+            font-size: 16px;
+        }
+
+        form button {
+            padding: 8px 16px;
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .footer ul {
+            list-style: none;
+            margin: 20px 0;
+            padding: 0;
+        }
+
+        .footer ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        .footer ul li:last-child {
+            margin-right: 0;
+            /* removes extra space after last link */
+        }
+
+        .footer ul li a {
+            color: wheat;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer ul li a:hover {
+            color: #f1c40f;
+            /* gold hover effect */
+        }
+
+
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+                background-color: none;
+                border: none;
+                font-size: 30px;
+            }
+
+           .menu-items,
+           .food-cards {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+            .item,
+            .food-card {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+
+            .hero {
+                padding: 80px 15px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero form {
+                flex-direction: column;
+                /* stack input + button */
+                gap: 15px;
+            }
+
+            .hero form input {
+                width: 100%;
+            }
+
+            .hero form button {
+                width: 100%;
+                /* full width button for mobile */
+            }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                right: 20px;
+                background-color: white;
+                padding: 10px;
+                box-shadow: 0 2px 1px rgba(0, 0, 0, 0.1);
+            }
+
+        }
+    </style>
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <div class="logo">ThGOsp</div>
+                <ul class="nav-links">
+                    <li>Home</li>
+                    <li>Menu</li>
+                    <li>Customer</li>
+                    <li>Contact</li>
+                </ul>
+                <div class="cart">
+                    <button>
+                        Sign up
+                    </button>
+                </div>
+                <button class="menu-toggle">&#9776</button>
+            </nav>
+        </header>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Welcome to The Gourmet Spot</h2>
+                <p>The Gourmet Spot blends flavor and elegance, serving
+                    passionately crafted dishes with artistry, perfect
+                    for cozy dinners, celebrations, or casual evenings.</p>
+                <form>
+                    <input type="text" placeholder="Search for dishes...">
+                    <button type="submit">Order Now</button>
+                </form>
+            </div>
+        </section>
+        <section class="special-dishes">
+            <h2>Signature dishes at The Gourmet Spot.
+
+            </h2>
+            <div class="menu-items">
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/31064162/pexels-photo-31064162.jpeg">
+                    <p>Herb-Crusted Lamb Chops</p>
+                    <span>Ksh 2000</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/2374946/pexels-photo-2374946.jpeg">
+                    <p>Pan-Seared Salmon with Citrus Glaze</p>
+                    <span>Ksh 2700</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/2874979/pexels-photo-2874979.jpeg">
+                    <p>Gourmet Burger Deluxe</p>
+                    <span>Ksh 1600</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/8352794/pexels-photo-8352794.jpeg">
+                    <p>Lobster Thermidor</p>
+                    <span>Ksh 2600</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/13207675/pexels-photo-13207675.jpeg">
+                    <p>Seafood Paella</p>
+                    <span>Ksh 1900</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/2773940/pexels-photo-2773940.jpeg">
+                    <p>Truffle Mushroom Risotto</p>
+                    <span>Ksh 900</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/20095444/pexels-photo-20095444.jpeg">
+                    <p>Beef Wellington</p>
+                    <span>Ksh 1700</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/5713748/pexels-photo-5713748.jpeg">
+                    <p>Seared Tuna Steak</p>
+                    <span>Ksh 1000</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/1707917/pexels-photo-1707917.jpeg">
+                    <p>Eggplant Parmesan</p>
+                    <span>Ksh 680</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/12349437/pexels-photo-12349437.jpeg">
+                    <p>Chicken Cordon Bleu</p>
+                    <span>Ksh 800</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/998244/pexels-photo-998244.jpeg">
+                    <p>Lamb Tagine</p>
+                    <span>Ksh 900</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/3641761/pexels-photo-3641761.jpeg">
+                    <p>Smoked Brisket Platter</p>
+                    <span>Ksh 900</span>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+        </section>
+        <section class="popular-menu">
+            <h3>Our popular menu</h3>
+            <div class="menu-items">
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/33593005/pexels-photo-33593005.jpeg">
+                    <p>Margherita Pizza</p>
+                    <span>Ksh 1200</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/28933156/pexels-photo-28933156.jpeg">
+                    <p>Caesar Salad</p>
+                    <span>Ksh 800</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/33600014/pexels-photo-33600014.jpeg">
+                    <p>Spaghetti Carbonara</p>
+                    <span>Ksh 1500</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/5163948/pexels-photo-5163948.jpeg">
+                    <p>Chocolate Lava Cake</p>
+                    <span>Ksh 700</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/11220209/pexels-photo-11220209.jpeg">
+                    <p>Chicken Alfredo Pasta</p>
+                    <span>Ksh 1300</span>
+                    <button>Add to Cart</button>
+                </div>
+                <div class="item">
+                    <img
+                        src="https://images.pexels.com/photos/33591905/pexels-photo-33591905.jpeg">
+                    <p>Iced Coffee</p>
+                    <span>Ksh 500</span>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+        </section>
+        <section class="free-section">
+            <h2>The Gourmet Spot spreads smiles.</h2>
+            <div class="food-cards">
+                <div class="food-card">
+                    <img
+                        src="https://images.pexels.com/photos/7111475/pexels-photo-7111475.jpeg">
+                    <h3>Fresh Bread Basket with garlic butter</h3>
+                    <p>Warm bread served with garlic butter and olive oil..</p>
+                    <button>Enroll</button>
+                </div>
+                <div class="food-card">
+                    <img
+                        src="https://images.pexels.com/photos/2092897/pexels-photo-2092897.jpeg">
+                    <h3>Chips & Salsa</h3>
+                    <p>Crispy chips paired with house-made refreshing tomato
+                        salsa.
+                    </p>
+                    <button>Enroll</button>
+                </div>
+                <div class="food-card">
+                    <img
+                        src="https://images.pexels.com/photos/25440678/pexels-photo-25440678.jpeg">
+                    <h3>Rice or Fries</h3>
+                    <p>Fluffy rice or crispy fries, free with chosen dishes.</p>
+                    <button>Enroll</button>
+                </div>
+                <div class="food-card">
+                    <img
+                        src="https://images.pexels.com/photos/33522542/pexels-photo-33522542.jpeg">
+                    <h3>Mini Muffins / Cupcakes</h3>
+                    <p>Soft sweet treats to finish meals with delightful
+                        joy.</p>
+                    <button>Enroll</button>
+                </div>
+            </div>
+        </section>
+        <section class="contact">
+            <h2>Contact Us</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+
+        <footer class="footer">
+            <h2>The Gourmet Spot</h2>
+            <p>“The taste of elegance, only at The Gourmet Spot.”</p>
+            <ul>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Customer</a></li>
+                <li><a href="#">Useful Links</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <p>&copy; 2025 The Gourmet Spot | All Rights Reserved</p>
+        </footer>
+
+        <script>
+        document.querySelector(".menu-toggle")
+            .addEventListener("click", () => {
+                const navLinks = document.querySelector(".nav-links");
+                navLinks.classList.toggle("active");
+            });
+    </script>
+    </body>
+
+</html>
